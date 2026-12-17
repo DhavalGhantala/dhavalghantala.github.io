@@ -1070,6 +1070,59 @@ h2 { font-size: clamp(2rem, 4.2vw, 3.75rem); }
   .hero .actions { gap: .65rem; margin-top: 1.2rem; }
   .hero .actions .button { padding-inline: .73rem; font-size: .875rem; }
 }
+
+/* The editorial feature spans the two-column gallery. */
+.publication { grid-column: 1 / -1; }
+.publication .project-link { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); gap: clamp(1rem, 4vw, 3rem); align-items: center; }
+.publication .spectrum-cover { aspect-ratio: 2.05; background: #171b2b; }
+.spectrum-cover::before {
+  background: radial-gradient(ellipse at 65% 28%, #eea57485, transparent 55%),
+              linear-gradient(125deg, #15274e 5%, #373154 54%, #9d563c 100%);
+  filter: none;
+}
+.publication .project-link:hover .spectrum-cover::before { filter: none; }
+.spectrum-paper {
+  position: absolute;
+  width: 54%;
+  aspect-ratio: 1.55;
+  top: 11%;
+  left: 24%;
+  background: #e3d6c3;
+  border: 1px solid #fff4df;
+  border-radius: .18rem;
+  box-shadow: .85rem 1.4rem 2.5rem #15152181;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.spectrum-paper::before {
+  content: "";
+  position: absolute;
+  inset: 10% 9% auto;
+  height: 10%;
+  border-top: 3px solid #293145;
+  border-bottom: 1px solid #777c84;
+  background: linear-gradient(90deg, #293145 0 47%, transparent 47% 100%) left center / 100% 2px no-repeat;
+}
+.spectrum-paper::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 27% 9% 16% 10%;
+  background: radial-gradient(ellipse at 37% 27%, #f5b17f 0 12%, transparent 13%),
+              linear-gradient(151deg, #39496c 0 44%, #b3624c 45% 63%, #6f527c 64% 100%);
+  clip-path: inset(0 44% 0 0);
+}
+.spectrum-columns {
+  position: absolute;
+  inset: 29% 9% 17% 59%;
+  background: repeating-linear-gradient(to bottom, #475572 0 2px, transparent 2px 6px);
+  opacity: .68;
+}
+.publication .card-copy { padding: 0 0 .5rem; }
+@media (max-width: 650px) {
+  .publication .project-link { grid-template-columns: 1fr; gap: .8rem; }
+  .publication .spectrum-cover { aspect-ratio: 3 / 2; }
+}
 </style>
 </head>
 <body>
@@ -2087,7 +2140,7 @@ zWMFr/Yn6aZ4e6Oima2r+ip0rYKBysLeWApTCeCzhM40omNhvC7oujBcLLVYqJIiYXAuGzzfQ5GpKBqa
     <div class="shell">
       <div class="split section-head" data-reveal>
         <h2 id="work-heading" class="work-heading">Selected work</h2>
-        <p class="lead work-intro">Four examples from my work in mobile engineering and store operations. Project imagery is illustrative.</p>
+        <p class="lead work-intro">Selected work across mobile engineering, store operations and digital publishing. Project imagery is illustrative.</p>
       </div>
       <div class="cards">
         <article class="card" data-reveal>
@@ -2143,6 +2196,21 @@ zWMFr/Yn6aZ4e6Oima2r+ip0rYKBysLeWApTCeCzhM40omNhvC7oujBcLLVYqJIiYXAuGzzfQ5GpKBqa
               <p>I directed shift activities and helped the store manager maintain service quality, food safety and accurate records.</p>
               <ul class="tags" aria-label="Skills used"><li>Shift operations</li><li>Customer service</li></ul>
               <p class="open-case" aria-hidden="true">Read case study <span>&#8594;</span></p>
+            </div>
+          </a>
+        </article>
+        <article class="card publication" data-reveal>
+          <a class="project-link" href="https://daily-spectrum-magazine.blogspot.com/" aria-labelledby="daily-spectrum-heading">
+            <div class="project-image spectrum-cover">
+              <div class="spectrum-paper" aria-hidden="true"><span class="spectrum-columns"></span></div>
+              <p class="type">Digital publication</p>
+              <span class="project-arrow" aria-hidden="true">&#8599;</span>
+            </div>
+            <div class="card-copy">
+              <h3 id="daily-spectrum-heading">The Daily Spectrum</h3>
+              <p>An online magazine covering world news and publishing practical explainers on science, technology, culture, transport and sport.</p>
+              <ul class="tags" aria-label="Publication topics"><li>World news</li><li>Explainers</li></ul>
+              <p class="open-case" aria-hidden="true">Visit website <span>&#8599;</span></p>
             </div>
           </a>
         </article>
